@@ -32,7 +32,7 @@ struct ComposerView: View {
 
                 HStack(alignment: .bottom, spacing: Theme.Spacing.small) {
                     TextField("Message", text: $draft,
-                              prompt: isReplying ? Text("Companion is replying…") : Text("Message"),
+                              prompt: isReplying ? Text("Stillroom is replying…") : Text("Write a message…"),
                               axis: .vertical)
                         .lineLimit(1...6)
                         .padding(.horizontal, Theme.Spacing.large)

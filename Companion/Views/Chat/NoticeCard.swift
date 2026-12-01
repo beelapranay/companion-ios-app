@@ -8,6 +8,7 @@ struct NoticeCard: View {
         VStack(alignment: .leading, spacing: Theme.Spacing.small) {
             Label {
                 Text(page.title)
+                    .font(.serif(.title3))
             } icon: {
                 Image(systemName: page.systemImage)
                     .foregroundStyle(.tint)
@@ -21,12 +22,10 @@ struct NoticeCard: View {
             }
             ForEach(page.paragraphs.indices, id: \.self) { index in
                 Text(page.paragraphs[index])
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color(.muted))
             }
         }
-        .padding(Theme.Spacing.large)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(.surface), in: .rect(cornerRadius: Theme.Radius.card))
+        .card()
     }
 }
 

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// What `LoadingView` shows: the breathing brand mark, status and progress (when there is a download), and a note
+/// What `LoadingView` shows: the breathing pebbles, status and progress (when there is a download), and a note
 /// on privacy.
 struct LoadingContent: View {
     let status: String
@@ -13,8 +13,8 @@ struct LoadingContent: View {
             BrandMark(isBreathing: true)
 
             VStack(spacing: Theme.Spacing.small) {
-                Text("Getting Companion ready")
-                    .font(.title2.bold())
+                Text("Getting Stillroom ready")
+                    .displayTitle(.title2)
                     .accessibilityAddTraits(.isHeader)
                 Text(status)
                     .foregroundStyle(.secondary)
@@ -44,13 +44,11 @@ struct LoadingContent: View {
             Spacer(minLength: Theme.Spacing.section)
 
             VStack(alignment: .leading, spacing: Theme.Spacing.large) {
-                LoadingNote(text: "The language model runs entirely on this phone. Once it's set up, Companion works offline.",
+                LoadingNote(text: "The language model runs entirely on this phone. Once it's set up, Stillroom works offline.",
                             systemImage: "iphone")
                 LoadingNote(text: "Your messages never leave the device.", systemImage: "lock.fill")
             }
-            .padding(Theme.Spacing.large)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color(.surface), in: .rect(cornerRadius: Theme.Radius.card))
+            .card()
         }
         .frame(maxWidth: Theme.readableWidth)
     }

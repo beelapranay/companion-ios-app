@@ -13,16 +13,16 @@ struct OnboardingPage: Identifiable {
     static let all = [
         OnboardingPage(
             id: 0,
-            systemImage: "leaf.fill",
-            title: "A quiet place to talk",
+            systemImage: "sun.horizon.fill",
+            title: "A place to check in",
             paragraphs: [
-                "Companion is a supportive chat that runs entirely on your phone. Your messages never leave the device.",
+                "Stillroom is a quiet place to check in, write things down and talk. Its chat runs entirely on your phone, and your messages never leave the device.",
                 "Once it's set up, it works offline.",
             ]),
         OnboardingPage(
             id: 1,
             systemImage: "hand.raised.fill",
-            title: "What Companion is, and isn't",
+            title: "What Stillroom is, and isn't",
             paragraphs: [
                 "It is not a therapist, doctor or emergency service, and it can make mistakes.",
                 "This is a research prototype for adults (18+).",

@@ -58,7 +58,7 @@ targets:
     info:
       path: Companion/Info.plist
       properties:
-        CFBundleDisplayName: Companion
+        CFBundleDisplayName: Stillroom
         UILaunchScreen: {UIColorName: LaunchBackground, UIImageName: LaunchLogo}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         LSApplicationQueriesSchemes: [tel, sms]
@@ -88,7 +88,7 @@ targets:
     info:
       path: Demo/Info.plist
       properties:
-        CFBundleDisplayName: Companion Demo
+        CFBundleDisplayName: Stillroom Demo
         UILaunchScreen: {UIColorName: LaunchBackground, UIImageName: LaunchLogo}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         LSApplicationQueriesSchemes: [tel, sms]

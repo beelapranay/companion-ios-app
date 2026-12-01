@@ -15,12 +15,15 @@ struct TypingIndicator: View {
                 }
             }
         }
-        .foregroundStyle(.secondary)
+        .foregroundStyle(.white)
         .padding(.horizontal, Theme.Spacing.large)
         .padding(.vertical, Theme.Spacing.large)
-        .background(Color(.surface), in: .rect(cornerRadius: Theme.Radius.bubble))
+        .background(Color(.brand), in: UnevenRoundedRectangle(topLeadingRadius: Theme.Radius.bubble,
+                                                              bottomLeadingRadius: Theme.Radius.bubbleTail,
+                                                              bottomTrailingRadius: Theme.Radius.bubble,
+                                                              topTrailingRadius: Theme.Radius.bubble))
         .accessibilityElement()
-        .accessibilityLabel("Companion is replying")
+        .accessibilityLabel("Stillroom is replying")
     }
 
     private func opacity(of dot: Int, at date: Date) -> Double {

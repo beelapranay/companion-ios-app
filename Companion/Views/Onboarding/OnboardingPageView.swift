@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The content of one onboarding page: the brand orb with this page's symbol, a title and a few short paragraphs.
+/// The content of one onboarding page: the pebbles with this page's symbol, a serif title and a few short paragraphs.
 /// The safety message, when a page has one, sits in its own card so it can't be skimmed past.
 struct OnboardingPageView: View {
     let page: OnboardingPage
@@ -11,7 +11,7 @@ struct OnboardingPageView: View {
                 .padding(.bottom, Theme.Spacing.small)
 
             Text(page.title)
-                .font(.largeTitle.bold())
+                .displayTitle()
                 .accessibilityAddTraits(.isHeader)
 
             if let important = page.important {
@@ -22,15 +22,13 @@ struct OnboardingPageView: View {
                     Image(systemName: "phone.fill")
                         .foregroundStyle(Color(.emergency))
                 }
-                .padding(Theme.Spacing.large)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color(.surface), in: .rect(cornerRadius: Theme.Radius.card))
+                .card()
             }
 
             ForEach(page.paragraphs.indices, id: \.self) { index in
                 Text(page.paragraphs[index])
                     .font(.title3)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color(.muted))
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

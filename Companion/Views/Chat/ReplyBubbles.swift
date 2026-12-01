@@ -15,7 +15,7 @@ struct ReplyBubbles: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Companion: \(text)"))
+        .accessibilityLabel(Text("Stillroom: \(text)"))
     }
 }
 

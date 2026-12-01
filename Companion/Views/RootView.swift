@@ -1,12 +1,13 @@
 import SwiftUI
 
-/// Splash, then the first-launch notice, then loading, then chat. Generic over the model so previews and the
+/// Splash, then the first-launch notice, then loading, then Stillroom's tabs. Generic over the model so previews and the
 /// Simulator demo can drive the same screens without MLX. Going to the background ends the chat session, which is
 /// when the model takes notes for the memory timeline.
 struct RootView<Model: ChatModel & MemoryProviding>: View {
     @Environment(Model.self) private var model
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("acceptedNotice") private var acceptedNotice = false
+    @AppStorage(StorageKey.appearance) private var appearance = Appearance.system
     @State private var showsSplash = true
 
     var body: some View {
@@ -17,7 +18,7 @@ struct RootView<Model: ChatModel & MemoryProviding>: View {
             } else {
                 switch model.phase {
                 case .ready:
-                    ChatView<Model>()
+                    MainTabs<Model>()
                         .transition(.opacity)
                 case .loading(let status, let progress):
                     LoadingView(status: status, progress: progress)
@@ -35,6 +36,7 @@ struct RootView<Model: ChatModel & MemoryProviding>: View {
         }
         .animation(Theme.motion, value: model.phase == .ready)
         .animation(Theme.motion, value: acceptedNotice)
+        .preferredColorScheme(appearance.colorScheme)
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { endSession() }
         }
@@ -60,5 +62,6 @@ struct RootView<Model: ChatModel & MemoryProviding>: View {
 #Preview("Launch") {
     RootView<PreviewChatModel>()
         .environment(PreviewChatModel.demo("conversation"))
+        .environment(JournalStore.preview())
         .defaultAppStorage(UserDefaults(suiteName: "preview-notice")!)
 }

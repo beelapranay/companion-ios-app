@@ -1,12 +1,13 @@
 import SwiftUI
 
-/// Shared spacing, shapes and motion, so every screen keeps the same rhythm. Colors live in the asset catalog with
-/// light and dark variants: AccentColor (text, icons, tints), Brand (fills behind white text), Canvas and CanvasTint
-/// (the backdrop), Surface (content cards), Emergency and LaunchBackground.
+/// Stillroom's shared spacing, shapes, type and motion. Colors live in the asset catalog with light and dark
+/// variants: Canvas (the paper backdrop), CanvasTint (the hero's blue wash), Surface (cards), Ink and Muted (text),
+/// Line and Soft (hairlines and quiet fills), Brand (the companion's navy), Periwinkle (the person's pebble),
+/// UserBubble/UserBubbleText, AccentColor, Emergency and LaunchBackground.
 ///
-/// Liquid Glass is for the control layer only: bars, the composer, buttons and floating controls. Content (bubbles,
-/// cards, crisis resources) stays solid so it reads clearly, and glass is never stacked on glass. Emergency red is
-/// only for real emergency options (crisis screen rows and the crisis card).
+/// The look is paper and ink: solid cards, serif titles, navy and periwinkle. Liquid Glass is only for the system
+/// chrome (tab bar, toolbars) and floating controls such as the composer; content stays solid so it reads clearly.
+/// Emergency red is only for real emergency options (crisis screen rows and the crisis card).
 enum Theme {
     enum Spacing {
         static let tight: CGFloat = 4
@@ -22,11 +23,13 @@ enum Theme {
     enum Radius {
         static let bubble: CGFloat = 22
         static let bubbleTail: CGFloat = 6
-        static let card: CGFloat = 24
+        static let card: CGFloat = 22
+        static let hero: CGFloat = 26
         static let field: CGFloat = 24
+        static let tile: CGFloat = 14
     }
 
-    /// Chat content stops widening here, so lines stay readable on wide displays such as iPhone Duo's inner screen.
+    /// Content stops widening here, so lines stay readable on wide displays such as iPhone Duo's inner screen.
     static let readableWidth: CGFloat = 680
     static let minTapTarget: CGFloat = 44
     static let largeTapTarget: CGFloat = 64
@@ -41,4 +44,31 @@ enum Theme {
     static let snappy = Animation.snappy(duration: 0.28)
     /// Fades and state changes that shouldn't bounce.
     static let motion = Animation.smooth(duration: 0.4)
+}
+
+extension Font {
+    /// Stillroom's serif titles (New York), tightened like the mockup's display type.
+    static func serif(_ style: Font.TextStyle, weight: Font.Weight = .medium) -> Font {
+        .system(style, design: .serif, weight: weight)
+    }
+}
+
+extension View {
+    /// A big serif screen title in ink, as on Home, Journal and the chat's empty state.
+    func displayTitle(_ style: Font.TextStyle = .largeTitle) -> some View {
+        font(.serif(style))
+            .tracking(-0.8)
+            .foregroundStyle(Color(.ink))
+    }
+
+    /// A solid content card: surface fill, a hairline edge, generous corners.
+    func card(padding: CGFloat = Theme.Spacing.large, radius: CGFloat = Theme.Radius.card) -> some View {
+        self.padding(padding)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color(.surface), in: .rect(cornerRadius: radius))
+            .overlay {
+                RoundedRectangle(cornerRadius: radius)
+                    .strokeBorder(Color(.line), lineWidth: 1)
+            }
+    }
 }

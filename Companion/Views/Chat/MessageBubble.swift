@@ -1,8 +1,9 @@
 import SwiftUI
 
-/// A chat bubble: white text on brand blue for the person, a solid surface for Companion. Bubbles are content, so
-/// they stay solid rather than glass. The bottom corner on the speaker's side is tucked in as a small tail, and a
-/// message that continues a group tucks in its top corner on that side too.
+/// A chat bubble, as in the Stillroom mockup: white text on the companion's navy for replies, ink on soft
+/// periwinkle for the person. Bubbles are content, so they stay solid rather than glass. The bottom corner on the
+/// speaker's side is tucked in as a small tail, and a message that continues a group tucks in its top corner on
+/// that side too.
 struct MessageBubble: View {
     let text: String
     let isUser: Bool
@@ -11,13 +12,12 @@ struct MessageBubble: View {
     var body: some View {
         Text(text)
             .textSelection(.enabled)
-            .foregroundStyle(isUser ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
+            .foregroundStyle(isUser ? Color(.userBubbleText) : .white)
             .padding(.horizontal, Theme.Spacing.large)
             .padding(.vertical, Theme.Spacing.medium)
-            .background(isUser ? AnyShapeStyle(Color(.brand).gradient) : AnyShapeStyle(Color(.surface)), in: shape)
-            .shadow(color: Color(.brand).opacity(isUser ? 0.18 : 0.06), radius: 10, y: 4)
+            .background(isUser ? Color(.userBubble) : Color(.brand), in: shape)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(isUser ? Text("You: \(text)") : Text("Companion: \(text)"))
+            .accessibilityLabel(isUser ? Text("You: \(text)") : Text("Stillroom: \(text)"))
     }
 
     private var shape: UnevenRoundedRectangle {

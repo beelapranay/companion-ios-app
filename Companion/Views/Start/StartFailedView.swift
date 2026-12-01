@@ -11,7 +11,7 @@ struct StartFailedView: View {
 
     var body: some View {
         ContentUnavailableView {
-            Label("Companion couldn't start", systemImage: "wifi.exclamationmark")
+            Label("Stillroom couldn't start", systemImage: "wifi.exclamationmark")
                 .symbolEffect(.wiggle, value: attempts)
         } description: {
             Text(error)

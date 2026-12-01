@@ -1,19 +1,17 @@
 import SwiftUI
 
-/// The conversation screen. The Support button stays in the toolbar at all times, so the crisis screen is always
-/// one tap away. The composer floats in a glass bar at the bottom, with a jump-to-latest control above it while
-/// the conversation is scrolled up. The memory button opens the timeline of things the user has mentioned; it
-/// pulses gently while notes are being taken.
+/// The Chat tab. The Support button stays in the toolbar at all times, so the crisis screen (presented by
+/// `MainTabs`) is always one tap away. The composer floats in a glass bar at the bottom, with a jump-to-latest
+/// control above it while the conversation is scrolled up. The memory button opens the timeline of things the
+/// person has mentioned; it pulses gently while notes are being taken.
 struct ChatView<Model: ChatModel & MemoryProviding>: View {
     @Environment(Model.self) private var model
     @State private var draft = ""
     @State private var position = ScrollPosition(edge: .bottom)
     @State private var isAtBottom = true
-    @State private var showAbout = false
     @State private var showMemory = false
 
     var body: some View {
-        @Bindable var model = model
         NavigationStack {
             ZStack {
                 if model.messages.isEmpty {
@@ -42,28 +40,30 @@ struct ChatView<Model: ChatModel & MemoryProviding>: View {
                     jumpToLatest: jumpToLatest
                 )
             }
-            .navigationTitle("Companion")
+            .navigationTitle("Chat")
             .navigationSubtitle("Private, on this iPhone")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("About Companion", systemImage: "info", action: openAbout)
-                }
-                ToolbarItem(placement: .topBarLeading) {
                     Button("Things you've told me", systemImage: "calendar.day.timeline.left", action: openMemory)
                         .symbolEffect(.pulse, isActive: model.isTakingNotes)
                 }
+                ToolbarItem(placement: .topBarLeading) {
+                    ShareLink(
+                        item: ChatTranscript(messages: model.messages, date: .now),
+                        preview: SharePreview("Stillroom chat")
+                    ) {
+                        Label("Export chat", systemImage: "square.and.arrow.up")
+                    }
+                    .disabled(model.messages.isEmpty || model.isGenerating)
+                }
                 ToolbarItem(placement: .primaryAction) {
-                    Button("Support", systemImage: "heart.text.square", action: openSupport)
-                        .labelStyle(.titleAndIcon)
-                        .accessibilityLabel("Crisis support")
+                    SupportButton(action: openSupport)
                 }
             }
             .onChange(of: model.messages.count) {
                 jumpToLatest()
             }
-            .sheet(isPresented: $model.showCrisis) { CrisisView() }
-            .sheet(isPresented: $showAbout) { AboutView() }
             .sheet(isPresented: $showMemory) { MemoryView<Model>() }
         }
     }
@@ -92,10 +92,6 @@ struct ChatView<Model: ChatModel & MemoryProviding>: View {
 
     private func openSupport() {
         model.showCrisis = true
-    }
-
-    private func openAbout() {
-        showAbout = true
     }
 
     private func openMemory() {

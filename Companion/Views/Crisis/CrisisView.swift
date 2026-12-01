@@ -16,7 +16,7 @@ struct CrisisView: View {
                 VStack(alignment: .leading, spacing: Theme.Spacing.screen) {
                     VStack(alignment: .leading, spacing: Theme.Spacing.small) {
                         Text("You don't have to go through this alone.")
-                            .font(.title.bold())
+                            .displayTitle(.title)
                             .accessibilityAddTraits(.isHeader)
                         Text("If you might act on thoughts of harming yourself or someone else, please reach out to someone now.")
                             .font(.title3)
@@ -38,7 +38,7 @@ struct CrisisView: View {
                             .foregroundStyle(.secondary)
                     }
 
-                    Label("Companion is not a therapist or an emergency service, and it can't contact anyone for you.",
+                    Label("Stillroom is not a therapist or an emergency service, and it can't contact anyone for you.",
                           systemImage: "info.circle")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -54,7 +54,7 @@ struct CrisisView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     // a spelled-out label rather than an X: someone in distress should never have to guess
-                    Button("Back to chat", action: close)
+                    Button("Back to Stillroom", action: close)
                 }
             }
         }

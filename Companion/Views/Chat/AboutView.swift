@@ -15,7 +15,7 @@ struct AboutView: View {
                 .frame(maxWidth: .infinity)
             }
             .background(AppBackground())
-            .navigationTitle("About Companion")
+            .navigationTitle("About Stillroom")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

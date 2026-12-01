@@ -1,64 +1,84 @@
 import SwiftUI
 
-/// The animated half of launch. Its first frame matches the static launch screen exactly (LaunchBackground color,
-/// LaunchLogo centered at its natural size), then a blue mesh blooms in, a glass disc forms around the leaf and the
-/// wordmark rises before the whole thing lifts away. It plays once per cold launch alongside startup work, which
-/// is already running underneath, so it never delays the app. Under Reduce Motion it simply fades.
+/// The animated half of launch. Its first frame matches the static launch screen exactly (paper LaunchBackground,
+/// the LaunchLogo pebbles centered at their natural size). Then ripples spread out under the pebbles like still
+/// water and the wordmark rises, before the whole thing fades away. It plays once per cold launch alongside
+/// startup work, so it never delays the app. Under Reduce Motion it simply fades.
 struct SplashView: View {
     let finish: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var bloomed = false
+    @State private var settled = false
     @State private var leaving = false
 
     var body: some View {
         ZStack {
             Color(.launchBackground)
 
-            SplashMesh(bloomed: bloomed)
-                .opacity(bloomed ? 1 : 0)
-
             Image(.launchLogo)
                 .background {
-                    Color.clear
-                        .frame(width: 148, height: 148)
-                        .glassEffect(.clear, in: .circle)
-                        .scaleEffect(bloomed || reduceMotion ? 1 : 0.5)
-                        .opacity(bloomed ? 1 : 0)
+                    Ripples(spread: settled)
+                        .frame(width: 320, height: 120)
+                        .offset(y: 46)
+                        .opacity(settled && !reduceMotion ? 1 : 0)
                 }
-                .scaleEffect(bloomed && !reduceMotion ? 0.86 : 1)
+                .scaleEffect(settled && !reduceMotion ? 0.92 : 1)
                 .overlay(alignment: .top) {
                     VStack(spacing: Theme.Spacing.tight) {
-                        Text("Companion")
-                            .font(.largeTitle.bold())
-                        Text("A quiet place to talk")
+                        Text("Stillroom")
+                            .font(.serif(.largeTitle))
+                            .tracking(-1)
+                            .foregroundStyle(Color(.ink))
+                        Text("A place to check in")
                             .font(.headline)
-                            .foregroundStyle(.white.opacity(0.8))
+                            .foregroundStyle(Color(.muted))
                     }
-                    .foregroundStyle(.white)
                     .fixedSize()
-                    .offset(y: 130 + (bloomed || reduceMotion ? 0 : 16))
-                    .opacity(bloomed ? 1 : 0)
+                    .offset(y: 132 + (settled || reduceMotion ? 0 : 14))
+                    .opacity(settled ? 1 : 0)
                 }
         }
         .ignoresSafeArea()
-        .scaleEffect(leaving && !reduceMotion ? 1.12 : 1)
         .opacity(leaving ? 0 : 1)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Companion")
+        .accessibilityLabel("Stillroom")
         .task { await play() }
     }
 
     private func play() async {
-        withAnimation(reduceMotion ? Theme.motion : .spring(duration: 0.7, bounce: 0.25)) {
-            bloomed = true
+        withAnimation(reduceMotion ? Theme.motion : .spring(duration: 0.9, bounce: 0.15)) {
+            settled = true
         }
-        try? await Task.sleep(for: .milliseconds(reduceMotion ? 350 : 850))
+        try? await Task.sleep(for: .milliseconds(reduceMotion ? 350 : 950))
         withAnimation(.smooth(duration: 0.45)) {
             leaving = true
         } completion: {
             finish()
         }
+    }
+}
+
+/// Three thin rings that spread from the pebbles as they settle.
+private struct Ripples: View {
+    let spread: Bool
+
+    var body: some View {
+        ZStack {
+            ForEach(0..<3, id: \.self) { ring in
+                Ellipse()
+                    .stroke(Color(.periwinkle).opacity(opacity(of: ring)), lineWidth: 1.2)
+                    .scaleEffect(scale(of: ring))
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func opacity(of ring: Int) -> Double {
+        0.6 - Double(ring) * 0.15
+    }
+
+    private func scale(of ring: Int) -> CGFloat {
+        spread ? 0.55 + CGFloat(ring) * 0.22 : 0.3
     }
 }
 
